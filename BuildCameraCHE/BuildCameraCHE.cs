@@ -13,9 +13,9 @@ namespace Valheim_Build_Camera;
 [BepInPlugin(ModGUID, ModName, ModVersion)]
 public class Valheim_Build_CameraPlugin : BaseUnityPlugin
 {
-	internal const string ModName = "BuildCameraCHE";
-	internal const string ModVersion = "1.3.3";
-	internal const string Author = "Azumatt";
+	internal const string ModName = "BuildCameraBootleg";
+	internal const string ModVersion = "1.6.6";
+	internal const string Author = "notabucketofspam";
 	private const string ModGUID = Author + "." + ModName;
 	private readonly Harmony _harmony = new(ModGUID);
 	private global::System.IO.FileSystemWatcher? _configWatcher;
@@ -67,7 +67,7 @@ public class Valheim_Build_CameraPlugin : BaseUnityPlugin
 
 		cameraMoveSpeedMultiplier = config("General", "Camera Move Speed Multiplier", 3f, "Multiplies the speed at which the build camera pans (i.e. moves around).");
 
-		cameraTerrainClearance = config("General", "Camera Terrain Clearance", 1f, new ConfigDescription("Radius kept clear around the detached camera so it cannot cross terrain or a HearthBelow cave wall.", new AcceptableValueRange<float>(0.1f, 2f)));
+		cameraTerrainClearance = config("General", "Camera Terrain Clearance", 1f, new ConfigDescription("Radius kept clear around the detached camera so it cannot cross terrain or a HearthBelow cave wall.", new AcceptableValueRange<float>(0.0f, 2f)));
 
 		restrictionMode = config("General", "Restriction Mode", RestrictionMode.CameraPickUpNeedsCoziness, "Off: no cozy restriction. CameraNeedsCoziness: cozy is required to enter and stay in camera mode. CameraPickUpNeedsCoziness: camera entry is allowed, but camera pickup requires cozy.");
 

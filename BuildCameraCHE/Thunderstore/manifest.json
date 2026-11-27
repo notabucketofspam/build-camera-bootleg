@@ -1,9 +1,9 @@
 {
-    "name": "Build_Camera_Custom_Hammers_Edition",
-    "version_number": "1.3.3",
-    "website_url": "https://github.com/AzumattDev/BuildCameraCustomHammersEdition",
-    "description": "Adds a build camera to your vanilla and custom hammers. Build without climbing on things! Wisplight & Circlet follow the camera in build mode.",
+    "name": "BUILD_CAMERA_BOOTLEG",
+    "version_number": "1.6.6",
+    "website_url": "https://github.com/notabucketofspam/build-camera-bootleg",
+    "description": "Yet another patched version of the valheim build camera mod.",
     "dependencies": [
-        "denikson-BepInExPack_Valheim-5.4.2333"
+        "denikson-BepInExPack_Valheim-5.4.2360"
     ]
 }

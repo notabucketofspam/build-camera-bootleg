@@ -2,11 +2,11 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Valheim_Build_Camera;
 
-[assembly: AssemblyTitle("Custom Hammers Edition")]
-[assembly: AssemblyDescription("Support for Custom Hammers")]
+[assembly: AssemblyTitle("Bootleg Edition")]
+[assembly: AssemblyDescription("Support for Malware")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Azumatt/Gittywithexcitement")]
-[assembly: AssemblyProduct("Custom Hammers Edition")]
+[assembly: AssemblyCompany("Azumatt, Gittywithexcitement, and more!")]
+[assembly: AssemblyProduct("Bootleg Edition")]
 [assembly: AssemblyCopyright("Copyright © 2022")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

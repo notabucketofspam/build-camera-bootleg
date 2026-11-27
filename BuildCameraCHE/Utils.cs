@@ -166,7 +166,7 @@ namespace Valheim_Build_Camera
 		private static Vector3 ClampToTerrain(Vector3 currentPosition, Vector3 wantedPosition)
 		{
 			float clearance = Valheim_Build_CameraPlugin.cameraTerrainClearance.Value;
-			if (clearance > 0f)
+			if (clearance > 0.0f)
 			{
 				Vector3 movement = wantedPosition - currentPosition;
 				float distanceSquared = movement.sqrMagnitude;
