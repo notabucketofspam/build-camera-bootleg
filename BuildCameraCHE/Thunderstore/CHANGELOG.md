@@ -1,15 +1,21 @@
 # Changelog
-
-<details><summary>Current Mod Changelogs</summary>
+ 
+<details><summary>BOOTLEG Changelog</summary>
 
 * 1.6.6
-  * BOOTLEG
+  * Recompile for today.
+  * Can clip through the floor again (if you want).
+
+</details>
+
+<details><summary>Azumatt's Mod Changelogs</summary>
+
 * 1.3.3
-* Version bump, just in case Gale sees deprecated status
+  * Version bump, just in case Gale sees deprecated status
 * 1.3.2
-* Update for 1.0.14
+  * Update for 1.0.14
 * 1.3.1
-* 1.0 update
+  * 1.0 update
 * 1.3.0
   * Build Camera range no longer expands workbench coverage or player-base protection, preventing it from suppressing
     raids. Still works the same.
@@ -51,26 +57,21 @@
   * Fix compatibility with my [FirstPersonMode](https://valheim.thunderstore.io/package/Azumatt/FirstPersonMode/) mod
 * 1.1.3
   * Fix the default for Move_With_Respect_To_World to be off, like it was in the original mod.
-
 * 1.1.0 / 1.1.1 / 1.1.2
-
   * Add ServerSync to the mod
     * This is meant to prevent exploiting. The mod will now version check with itself and the server. If the server is
       not running the same version as the client, the client will not be able to connect to the server.
       * This doesn't prevent you from using the mod on only the client
   * Update README in v1.1.1
   * Fix a fuckup in v1.1.2. Forgot to change the csjproj file to reflect having ServerSync
-
 * 1.0.0
-
   * Initial release
     * Forked from CookieMilk's version of Build Camera
     * Updated to add FileWatcher to the code for live direct file changes.
 
 </details>
 
-
-<details><summary>Original Mod Changelogs</summary>
+<details><summary>gittywithexcitement's Mod Changelogs</summary>
 
 * Version 1.6.3
   * Added automatic detection of tool (Thanks MSchmoecker!!)
