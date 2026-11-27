@@ -18,7 +18,7 @@ public class Valheim_Build_CameraPlugin : BaseUnityPlugin
 	internal const string Author = "Azumatt";
 	private const string ModGUID = Author + "." + ModName;
 	private readonly Harmony _harmony = new(ModGUID);
-	private FileSystemWatcher? _configWatcher;
+	private global::System.IO.FileSystemWatcher? _configWatcher;
 	private static readonly string ConfigFileName = ModGUID + ".cfg";
 	private static readonly string ConfigFileFullPath = Paths.ConfigPath + Path.DirectorySeparatorChar + ConfigFileName;
 	internal static string ConnectionError = "";
@@ -130,9 +130,7 @@ public class Valheim_Build_CameraPlugin : BaseUnityPlugin
 		if (_configWatcher != null)
 		{
 			_configWatcher.EnableRaisingEvents = false;
-			_configWatcher.Changed -= ReadConfigValues;
-			_configWatcher.Created -= ReadConfigValues;
-			_configWatcher.Renamed -= ReadConfigValues;
+			UnsubscribeWatcherEvents();
 			_configWatcher.Dispose();
 			_configWatcher = null;
 		}
@@ -144,16 +142,55 @@ public class Valheim_Build_CameraPlugin : BaseUnityPlugin
 
 	private void SetupWatcher()
 	{
-		_configWatcher = new FileSystemWatcher(Paths.ConfigPath, ConfigFileName);
-		_configWatcher.Changed += ReadConfigValues;
-		_configWatcher.Created += ReadConfigValues;
-		_configWatcher.Renamed += ReadConfigValues;
+		_configWatcher = new global::System.IO.FileSystemWatcher(Paths.ConfigPath, ConfigFileName);
+		SubscribeWatcherEvents();
 		_configWatcher.IncludeSubdirectories = false;
 		_configWatcher.SynchronizingObject = ThreadingHelper.SynchronizingObject;
 		_configWatcher.EnableRaisingEvents = true;
 	}
 
-	private void ReadConfigValues(object sender, FileSystemEventArgs e)
+	private void SubscribeWatcherEvents()
+	{
+		if (_configWatcher == null) return;
+
+		SubscribeWatcherEvent("Changed", nameof(ReadConfigValues));
+		SubscribeWatcherEvent("Created", nameof(ReadConfigValues));
+		SubscribeWatcherEvent("Renamed", nameof(ReadRenamedConfigValues));
+	}
+
+	private void UnsubscribeWatcherEvents()
+	{
+		if (_configWatcher == null) return;
+
+		UnsubscribeWatcherEvent("Changed", nameof(ReadConfigValues));
+		UnsubscribeWatcherEvent("Created", nameof(ReadConfigValues));
+		UnsubscribeWatcherEvent("Renamed", nameof(ReadRenamedConfigValues));
+	}
+
+	private void SubscribeWatcherEvent(string eventName, string methodName)
+	{
+		var eventInfo = _configWatcher!.GetType().GetEvent(eventName);
+		if (eventInfo == null) return;
+
+		var handler = Delegate.CreateDelegate(eventInfo.EventHandlerType, this, methodName);
+		eventInfo.AddEventHandler(_configWatcher, handler);
+	}
+
+	private void UnsubscribeWatcherEvent(string eventName, string methodName)
+	{
+		var eventInfo = _configWatcher!.GetType().GetEvent(eventName);
+		if (eventInfo == null) return;
+
+		var handler = Delegate.CreateDelegate(eventInfo.EventHandlerType, this, methodName);
+		eventInfo.RemoveEventHandler(_configWatcher, handler);
+	}
+
+	private void ReadRenamedConfigValues(object sender, global::System.IO.RenamedEventArgs e)
+	{
+		ReadConfigValues(sender, e);
+	}
+
+	private void ReadConfigValues(object sender, global::System.IO.FileSystemEventArgs e)
 	{
 		if (!File.Exists(ConfigFileFullPath)) return;
 		try

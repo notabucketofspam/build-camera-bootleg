@@ -166,20 +166,23 @@ namespace Valheim_Build_Camera
 		private static Vector3 ClampToTerrain(Vector3 currentPosition, Vector3 wantedPosition)
 		{
 			float clearance = Valheim_Build_CameraPlugin.cameraTerrainClearance.Value;
-			Vector3 movement = wantedPosition - currentPosition;
-			float distanceSquared = movement.sqrMagnitude;
-			if (distanceSquared <= 0.000001f) return currentPosition;
-
-			float distance = Mathf.Sqrt(distanceSquared);
-			Vector3 direction = movement / distance;
-			if (Physics.SphereCast(currentPosition, clearance, direction, out RaycastHit hit, distance, TerrainMask, QueryTriggerInteraction.Ignore))
-				wantedPosition = currentPosition + direction * Mathf.Max(0f, hit.distance - 0.02f);
-
-			if (Physics.CheckSphere(wantedPosition, clearance, TerrainMask, QueryTriggerInteraction.Ignore))
+			if (clearance > 0f)
 			{
-				if (_hasLastSafeCameraPosition && !Physics.CheckSphere(_lastSafeCameraPosition, clearance, TerrainMask, QueryTriggerInteraction.Ignore))
-					return _lastSafeCameraPosition;
-				return currentPosition;
+				Vector3 movement = wantedPosition - currentPosition;
+				float distanceSquared = movement.sqrMagnitude;
+				if (distanceSquared <= 0.000001f) return currentPosition;
+
+				float distance = Mathf.Sqrt(distanceSquared);
+				Vector3 direction = movement / distance;
+				if (Physics.SphereCast(currentPosition, clearance, direction, out RaycastHit hit, distance, TerrainMask, QueryTriggerInteraction.Ignore))
+					wantedPosition = currentPosition + direction * Mathf.Max(0f, hit.distance - 0.02f);
+
+				if (Physics.CheckSphere(wantedPosition, clearance, TerrainMask, QueryTriggerInteraction.Ignore))
+				{
+					if (_hasLastSafeCameraPosition && !Physics.CheckSphere(_lastSafeCameraPosition, clearance, TerrainMask, QueryTriggerInteraction.Ignore))
+						return _lastSafeCameraPosition;
+					return currentPosition;
+				}
 			}
 
 			_lastSafeCameraPosition = wantedPosition;
